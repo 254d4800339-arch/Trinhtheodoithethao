@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trình Theo Dõi Thể Thao</title>
+    <!-- Nhúng CSS Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Thêm một chút CSS để các trang ẩn/hiện mượt mà */
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+    </style>
+</head>
+<body class="bg-light">
+
+    <!-- Toàn bộ giao diện sẽ viết ở đây -->
+
+    <!-- Nhúng JS Bootstrap 5 -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- File JavaScript xử lý logic của chúng ta -->
+    <script>
+        // Code JavaScript sẽ viết ở đây
+    </script>
+</body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+    <div class="container">
+        <a class="navbar-brand" href="#">SportTracker</a>
+        <div class="navbar-nav">
+            <button class="nav-link btn active" onclick="switchTab('trang-chu')">Trang Chủ</button>
+            <button class="nav-link btn" onclick="switchTab('quan-ly')">Quản Lý</button>
+            <button class="nav-link btn" onclick="switchTab('debug')">Trang Debug</button>
+        </div>
+    </div>
+</nav>
+
+<!-- Bao bọc toàn bộ nội dung bằng container để căn lề 2 bên -->
+<div class="container">
+    <!-- TRANG CHỦ -->
+    <div id="trang-chu" class="tab-content active">
+        <!-- Jumbotron thông điệp quyết tâm -->
+        <div class="p-5 mb-4 bg-primary text-white rounded-3 shadow-sm">
+            <h1 class="display-5 fw-bold">KỶ LUẬT TẠO NÊN SỰ KHÁC BIỆT!</h1>
+            <p class="col-md-8 fs-4">"Hôm nay bạn đổ mồ hôi, ngày mai bạn nhận lại sức khỏe. Đừng bỏ cuộc, mục tiêu của bạn đang ở rất gần!"</p>
+        </div>
+
+        <!-- Khu vực Card bộ môn và Ảnh Cá nhân hóa -->
+        <div class="row g-4">
+            <!-- Card Thể thao yêu thích -->
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title text-success fw-bold">Bộ Môn Yêu Thích: Gym & Fitness</h5>
+                        <p class="card-text">Tập kháng lực giúp xây dựng cơ bắp, tăng cường trao đổi chất và cải thiện vóc dáng một cách bền vững nhất.</p>
+                        <ul>
+                            <li>Lịch tập: 4 buổi / tuần</li>
+                            <li>Mục tiêu: Tăng cơ, giảm mỡ</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Yêu cầu cá nhân hóa (Ảnh phòng Gym/Sân vận động) -->
+            <div class="col-md-6">
+                <div class="card h-100 shadow-sm">
+                    <!-- LƯU Ý: Hãy thay 'phong-gym.jpg' bằng tên file ảnh thật của bạn -->
+                    <img src="phong-gym.jpg" class="card-img-top" alt="Ảnh tập luyện cá nhân" style="height: 200px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title fw-bold">Hội Viên Tích Cực</h5>
+                        <p class="card-text text-muted">Ảnh chụp thực tế tại phòng tập của trường / phòng Gym cá nhân.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- TRANG QUẢN LÝ -->
+    <div id="quan-ly" class="tab-content">
+        <h2 class="mb-4 text-secondary">Nhật Ký Tập Luyện</h2>
+        
+        <!-- Vùng hiển thị Alert tính năng bổ sung -->
+        <div id="alert-zone"></div>
+
+        <div class="row">
+            <!-- Cột bên trái: Form nhập liệu -->
+            <div class="col-md-4 mb-4">
+                <div class="p-4 bg-white rounded shadow-sm border">
+                    <h4 class="mb-3">Thêm Bài Tập</h4>
+                    <form id="workout-form">
+                        <div class="mb-3">
+                            <label class="form-label">Mã số sinh viên (Để kiểm tra ràng buộc):</label>
+                            <input type="text" id="mssv" class="form-control" placeholder="Nhập MSSV của bạn" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Tên bài tập:</label>
+                            <input type="text" id="workout-name" class="form-control" placeholder="Ví dụ: Chạy bộ, Push-up..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Số phút tập:</label>
+                            <input type="number" id="workout-time" class="form-control" min="1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Lượng calo tiêu thụ (kcal):</label>
+                            <input type="number" id="workout-calories" class="form-control" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Ghi Nhật Ký</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Cột bên phải: Bảng hiển thị Bootstrap -->
+            <div class="col-md-8">
+                <div class="p-4 bg-white rounded shadow-sm border">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4>Danh Sách Tập Luyện</h4>
+                        <span class="badge bg-info text-dark fs-6">Tổng số buổi: <span id="total-sessions">0</span></span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>STT</th>
+                                    <th>Tên bài tập</th>
+                                    <th>Số phút</th>
+                                    <th>Calo (kcal)</th>
+                                    <th>Vị trí chèn</th>
+                                </tr>
+                            </thead>
+                            <tbody id="workout-table-body">
+                                <!-- Dữ liệu JavaScript sẽ tự động điền vào đây -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- TRANG DEBUG -->
+    <div id="debug" class="tab-content">
+        <h2 class="mb-4 text-danger">Khu Vực Debug Lỗi Mã Nguồn</h2>
+        
+        <!-- Form demo chức năng ẩn hiện password để test code -->
+        <div class="card mb-4 shadow-sm border-danger">
+            <div class="card-body">
+                <h5 class="card-title">Hộp Thử Nghiệm Chức Năng (Toggle Password)</h5>
+                <div class="input-group mb-2" style="max-width: 300px;">
+                    <input type="password" id="password" class="form-control" value="sinhvien2026">
+                    <button class="btn btn-outline-secondary" type="button" onclick="togglePass()">Ẩn/Hiện</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Đoạn mã lỗi gốc -->
+            <div class="col-md-6 mb-3">
+                <h5 class="text-warning">1. Đoạn mã lỗi gốc nhận được:</h5>
+                <pre class="bg-dark text-white p-3 rounded"><code>function togglePass() {
+ let passField = document.getElementById("password");
+ if (passField.type = "password") {
+ passField.type = "text";
+ } else {
+ passField.type = "password";
+ }
+}</code></pre>
+            </div>
+
+            <!-- Đoạn mã đã sửa hoàn chỉnh -->
+            <div class="col-md-6 mb-3">
+                <h5 class="text-success">2. Đoạn mã hoàn chỉnh sau khi sửa lỗi:</h5>
+                <pre class="bg-dark text-white p-3 rounded"><code>function togglePass() {
+  let passField = document.getElementById("password");
+  
+  // LỖI SAI: Sử dụng sai toán tử ở dòng: if (passField.type = "password")
+  // GIẢI THÍCH: Dấu "=" là phép gán giá trị, không phải so sánh. Điều này khiến thuộc tính 'type' luôn bị gán lại thành "password" và biểu thức luôn mang giá trị đúng (true), làm cho khối lệnh 'else' không bao giờ được thực thi.
+  // KHẮC PHỤC: Thay đổi dấu "=" thành toán tử so sánh nghiêm ngặt "===" để so sánh giá trị hiện tại.
+  if (passField.type === "password") {
+    passField.type = "text";
+  } else {
+    passField.type = "password";
+  }
+}</code></pre>
+            </div>
+            </div> </div> </div> <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // 1. Hàm chuyển đổi qua lại giữa các trang (Tab)
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.navbar-nav .nav-link').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // 2. Hàm Toggle Mật khẩu (Phần Debug lỗi)
+        function togglePass() {
+          let passField = document.getElementById("password");
+          if (passField.type === "password") {
+            passField.type = "text";
+          } else {
+            passField.type = "password";
+          }
+        }
+
+        // Mảng bộ nhớ tạm để lưu danh sách bài tập
+        let workoutList = [];
+
+        // 3. Lắng nghe sự kiện khi người dùng bấm nút "Ghi Nhật Ký"
+        document.getElementById('workout-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Chặn việc tải lại trang bản năng của form
+
+            // Lấy dữ liệu từ các ô nhập
+            const mssvValue = document.getElementById('mssv').value.trim();
+            const name = document.getElementById('workout-name').value;
+            const time = parseInt(document.getElementById('workout-time').value);
+            const calories = parseInt(document.getElementById('workout-calories').value);
+
+            // Tách ký tự cuối cùng của MSSV để kiểm tra chẵn lẻ
+            const lastChar = mssvValue.charAt(mssvValue.length - 1);
+            const lastDigit = parseInt(lastChar);
+            
+            let insertPosition = "";
+
+            if (isNaN(lastDigit)) {
+                alert("Ký tự cuối của MSSV phải là số để hệ thống kiểm tra chẵn lẻ vị trí chèn!");
+                return;
+            }
+
+            const newWorkout = { name, time, calories };
+
+            // Ràng buộc định danh: Lẻ chèn đầu bảng (unshift), Chẵn chèn cuối bảng (push)
+            if (lastDigit % 2 !== 0) {
+                workoutList.unshift(newWorkout);
+                insertPosition = "Đầu bảng (MSSV Lẻ)";
+            } else {
+                workoutList.push(newWorkout);
+                insertPosition = "Cuối bảng (MSSV Chẵn)";
+            }
+
+            newWorkout.posText = insertPosition;
+
+            // Chạy lệnh vẽ bảng dữ liệu và kiểm tra số buổi
+            renderTable();
+            checkAlertBonus();
+
+            // Xóa trống các ô nhập bài tập để người dùng nhập buổi tiếp theo
+            document.getElementById('workout-name').value = '';
+            document.getElementById('workout-time').value = '';
+            document.getElementById('workout-calories').value = '';
+        });
+
+        // 4. Hàm vẽ và hiển thị dữ liệu lên bảng Bootstrap
+        function renderTable() {
+            const tbody = document.getElementById('workout-table-body');
+            tbody.innerHTML = ""; // Xóa sạch dữ liệu cũ trước khi vẽ lại
+
+            workoutList.forEach((workout, index) => {
+                const row = `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td><strong>${workout.name}</strong></td>
+                        <td><span class="badge bg-secondary">${workout.time} phút</span></td>
+                        <td>${workout.calories} kcal</td>
+                        <td><span class="badge bg-light text-dark border">${workout.posText}</span></td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+
+            // Cập nhật tổng số buổi tập lên badge màu xanh dương
+            document.getElementById('total-sessions').innerText = workoutList.length;
+        }
+
+        // 5. Tính năng bổ sung: Hiển thị Alert khi số buổi tập > 15
+        function checkAlertBonus() {
+            const alertZone = document.getElementById('alert-zone');
+            if (workoutList.length > 15) {
+                alertZone.innerHTML = `
+                    <div class="alert alert-success alert-dismissible fade show shadow-sm mb-3" role="alert">
+                        <strong>Thông báo trạng thái:</strong> Cơ thể đang ở trạng thái xuất sắc! Bạn đang duy trì phong độ rất tốt.
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                `;
+            } else {
+                alertZone.innerHTML = ""; // Dưới 15 buổi thì ẩn thông báo đi
+            }
+        }
+    </script>
+</body>
+</html>
